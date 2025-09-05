@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, initial-scale=1.0, user-scalable=no">
+  <title>Ellcartter</title>
+  <link rel="icon" type="image/jpeg" href="Ellcartter brand logo  Favicon.jpg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body, html { height: 100%; margin: 0; }
+    .video-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; }
+    .video-bg video { width: 100vw; height: 100vh; object-fit: cover; position: absolute; top: 0; left: 0; }
+    .content {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      color: #fff;
+      background: none !important;
+      padding-top: 2.5rem;
+      padding-bottom: 4rem;
+    }
+    h1 { 
+      font-size: 2.5rem; 
+      margin-bottom: 1.5rem; 
+      padding: 0.5rem 0; 
+    }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    .glass-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: none !important;
+      border-radius: 18px;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      padding: 1.5rem 2.5rem;
+      min-width: 320px;
+      max-width: 90vw;
+      color: #fff;
+      font-size: 1.1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      min-height: 500px;
+    }
+    .glass-form input, .glass-form textarea, .glass-form select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 0.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.2s, color 0.2s;
+    }
+    .glass-form input::placeholder, .glass-form textarea::placeholder {
+      color: #eee;
+      opacity: 1;
+    }
+    .glass-form input:focus, .glass-form textarea:focus, .glass-form select:focus {
+      background: #222;
+      color: #fff;
+    }
+    .glass-form button {
+      background: linear-gradient(135deg, #8b7355, #d4af37);
+      color: #fff;
+      border: none;
+      padding: 1.2rem 2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.2rem;
+      margin-bottom: 0.2rem;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 16px rgba(139,115,85,0.15);
+      width: 100%;
+      max-width: 300px;
+      display: block;
+      visibility: visible;
+      opacity: 1;
+      position: relative;
+      z-index: 10;
+      min-height: 60px;
+      line-height: 1.2;
+    }
+    .glass-form button:hover {
+      background: linear-gradient(135deg, #d4af37, #8b7355);
+      transform: translateY(-2px);
+    }
+    .glass-form input[type="file"] {
+      background: transparent;
+      color: #fff;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+    .choices__list--dropdown, .choices__list[aria-expanded] {
+      background-color: #222 !important;
+    }
+    .choices__item--choice {
+      color: #fff !important;
+    }
+    .form-container {
+      /* Remove background and blur for full transparency */
+      background: none !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
+    
+    /* Ensure submit button is always visible */
+    .glass-form button[type="submit"] {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative !important;
+      z-index: 100 !important;
+      margin-top: 1rem !important;
+      margin-bottom: 1rem !important;
+    }
+  </style>
+  <!-- Choices.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <!-- Choices.js JS -->
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+</head>
+<body>
+  <div class="video-bg">
+    <video id="bgVideo1" src="video for the background of requwst design form  1.mp4" muted playsinline></video>
+    <video id="bgVideo2" src="video for the background of requwst design form  2.mp4" muted playsinline style="display:none;"></video>
+  </div>
+  <div class="content">
+    <h1>Request Design</h1>
+    <form class="glass-form design-form" autocomplete="off">
+
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="date" name="date" placeholder="Preferred Date" required>
+      <select name="time" required>
+        <option value="" disabled selected>Select Time</option>
+        <option value="09:00">09:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="12:00">12:00 PM</option>
+        <option value="13:00">01:00 PM</option>
+        <option value="14:00">02:00 PM</option>
+        <option value="15:00">03:00 PM</option>
+        <option value="16:00">04:00 PM</option>
+        <option value="17:00">05:00 PM</option>
+      </select>
+      <textarea name="description" placeholder="Describe your vision or design request" rows="3" required></textarea>
+      <input type="file" name="reference" accept="image/*">
+      <button type="submit">Request Design</button>
+    </form>
+  </div>
+  <script>
+    // Loop both videos one after another
+    const video1 = document.getElementById('bgVideo1');
+    const video2 = document.getElementById('bgVideo2');
+    let current = 1;
+    video1.addEventListener('ended', () => {
+      video1.style.display = 'none';
+      video2.style.display = 'block';
+      setTimeout(() => { video2.play(); }, 10);
+      video2.currentTime = 0;
+      current = 2;
+    });
+    video2.addEventListener('ended', () => {
+      video2.style.display = 'none';
+      video1.style.display = 'block';
+      setTimeout(() => { video1.play(); }, 10);
+      video1.currentTime = 0;
+      current = 1;
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      video1.play();
+      
+      // Form submission handling
+      const form = document.querySelector('.glass-form');
+      console.log('Form found:', form); // Debug log
+      form.addEventListener('submit', function(e) {
+        console.log('Form submitted, preventing default'); // Debug log
+        e.preventDefault(); // Prevent default form submission
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        
+        // Show loading state
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+        
+        // Get form data
+        const formData = new FormData(form);
+        
+        // Submit to Formspree using fetch
+        fetch('https://formspree.io/f/mldlkoyn', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        })
+        .then(response => {
+          console.log('Formspree response:', response); // Debug log
+          if (response.ok) {
+            // Success - redirect to our success page
+            console.log('Redirecting to success.html'); // Debug log
+            window.location.href = 'success.html';
+          } else {
+            // Error - show error message
+            submitBtn.textContent = 'Error - Try Again';
+            submitBtn.disabled = false;
+            setTimeout(() => {
+              submitBtn.textContent = originalText;
+              submitBtn.disabled = false;
+            }, 3000);
+          }
+        })
+        .catch(error => {
+          // Network error
+          submitBtn.textContent = 'Network Error - Try Again';
+          submitBtn.disabled = false;
+          setTimeout(() => {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }, 3000);
+        });
+      });
+    });
+  </script>
+</body>
+</html> 

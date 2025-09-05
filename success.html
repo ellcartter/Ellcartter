@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ellcartter</title>
+  <link rel="icon" type="image/jpeg" href="Ellcartter brand logo  Favicon.jpg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body, html { 
+      height: 100%; 
+      margin: 0; 
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .video-bg { 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100vw; 
+      height: 100vh; 
+      z-index: -1; 
+      overflow: hidden; 
+    }
+    
+    .video-bg video { 
+      width: 100vw; 
+      height: 100vh; 
+      object-fit: cover; 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+    }
+    
+    .content { 
+      position: relative; 
+      z-index: 1; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+      color: #fff; 
+      background: rgba(0,0,0,0.6); 
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .success-card {
+      background: rgba(26, 26, 26, 0.95);
+      border: 2px solid rgba(212, 175, 55, 0.6);
+      border-radius: 20px;
+      padding: 3rem;
+      max-width: 600px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #8b7355, #d4af37);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      font-size: 2.5rem;
+      color: white;
+    }
+    
+    h1 { 
+      font-size: 3rem; 
+      margin-bottom: 1rem; 
+      color: #d4af37;
+      font-weight: 600;
+    }
+    
+    .subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #f5f5f5;
+      font-weight: 400;
+    }
+    
+    .message {
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      color: #ccc;
+      line-height: 1.6;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      background: linear-gradient(135deg, #8b7355, #d4af37);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(139, 115, 85, 0.3);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid #d4af37;
+      color: #d4af37;
+    }
+    
+    .btn-secondary:hover {
+      background: #d4af37;
+      color: white;
+    }
+    
+    .ellcartter-brand {
+      margin-top: 3rem;
+      font-size: 1.2rem;
+      color: #8b7355;
+      font-weight: 500;
+    }
+    
+    @media (max-width: 768px) {
+      .success-card {
+        padding: 2rem;
+        margin: 1rem;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .subtitle {
+        font-size: 1.3rem;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="video-bg">
+    <video src="video 1.mp4" autoplay muted loop playsinline></video>
+  </div>
+  
+  <div class="content">
+    <div class="success-card">
+      <div class="success-icon">
+        ✓
+      </div>
+      
+      <h1>Thank You!</h1>
+      <div class="subtitle">Your request has been received</div>
+      
+      <div class="message">
+        We've received your submission and our team will be in touch with you shortly. 
+        At Ellcartter, we believe every detail matters, and we're excited to bring your vision to life.
+      </div>
+      
+      <div class="action-buttons">
+        <a href="index.html" class="btn">Return Home</a>
+        <a href="mens-collections.html" class="btn btn-secondary">View Collections</a>
+      </div>
+      
+      <div class="ellcartter-brand">
+        Ellcartter - Timeless elegance, unparalleled craftsmanship
+      </div>
+    </div>
+  </div>
+</body>
+</html>

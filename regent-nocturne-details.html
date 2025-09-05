@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ellcartter</title>
+  <link rel="icon" type="image/jpeg" href="Ellcartter brand logo  Favicon.jpg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f8f6f2 0%, #e9e4dd 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+    .product-details-container {
+      max-width: 1100px;
+      margin: 60px auto;
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(191,161,106,0.10), 0 1.5px 8px rgba(139,115,85,0.07);
+      padding: 48px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      z-index: 1;
+    }
+    .product-gallery {
+      flex: 1 1 350px;
+      min-width: 320px;
+    }
+    .product-media {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .product-gallery-main {
+      width: 100%;
+      height: 440px;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(191,161,106,0.08);
+      margin-bottom: 18px;
+      object-fit: contain;
+      background: #f3efe7;
+      display: block;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    .product-gallery-thumbnails {
+      display: flex;
+      gap: 12px;
+    }
+    .product-gallery-thumbnails img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border 0.2s;
+      background: #f3efe7;
+    }
+    .product-gallery-thumbnails img.active {
+      border: 2px solid #bfa16a;
+    }
+    .product-info {
+      flex: 2 1 400px;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .product-name {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5em;
+      font-family: 'Playfair Display', serif;
+      color: #1a1a1a;
+    }
+    .product-description {
+      font-size: 1.13rem;
+      color: #444;
+      margin-bottom: 1em;
+    }
+    .product-details-list {
+      list-style: disc inside;
+      margin-bottom: 1.5em;
+      color: #222;
+      font-size: 1.05rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 32px;
+      color: #bfa16a;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.08rem;
+      transition: color 0.2s;
+      margin-left: 40px;
+      margin-top: 24px;
+      z-index: 2;
+      position: relative;
+    }
+    .back-link:hover {
+      color: #7a5c1c;
+    }
+    @media (max-width: 900px) {
+      .product-details-container {
+        flex-direction: column;
+        padding: 24px 8px;
+        gap: 24px;
+      }
+      .back-link { margin-left: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-link">&larr; Back to Collection</a>
+  <div class="product-details-container">
+    <div class="product-gallery">
+      <div class="product-media">
+        <img id="mainImage" class="product-gallery-main" src="Regent Nocturne 1.jpg" alt="Regent Nocturne main image">
+      </div>
+      <div id="thumbnails" class="product-gallery-thumbnails">
+        <img src="Regent Nocturne 1.jpg" alt="Regent Nocturne view 1" class="active" onclick="changeImage('Regent Nocturne 1.jpg', this)">
+        <img src="Regent Nocturne 2.jpg" alt="Regent Nocturne view 2" onclick="changeImage('Regent Nocturne 2.jpg', this)">
+        <img src="Regent Nocturne 3.jpg" alt="Regent Nocturne view 3" onclick="changeImage('Regent Nocturne 3.jpg', this)">
+        <img src="Regent Nocturne 4.jpg" alt="Regent Nocturne view 4" onclick="changeImage('Regent Nocturne 4.jpg', this)">
+        <img src="Regent Nocturne 5.jpg" alt="Regent Nocturne view 5" onclick="changeImage('Regent Nocturne 5.jpg', this)">
+      </div>
+
+    </div>
+    
+    <div class="product-info">
+      <h1 class="product-name">Regent Nocturne</h1>
+      <p class="product-description">
+        The Regent Nocturne is a distinguished three-piece suit, impeccably tailored for the modern gentleman who values quiet power and refined presence. Rendered in a slate blue hue with an understated windowpane check, it reflects a harmonious balance between classic British tailoring and contemporary silhouette. Whether commanding attention in the boardroom or gracing a formal gathering, this suit speaks with timeless authority and effortless grace.
+      </p>
+      <ul class="product-details-list">
+        <li><strong>Fabric:</strong> Fine Italian wool, soft to the touch yet structured for form</li>
+        <li><strong>Pattern:</strong> Discreet windowpane grid for visual depth without noise</li>
+        <li><strong>Color:</strong> Deep slate blue with warm, faint check lines</li>
+        <li><strong>Lining:</strong> Silk-blend interior in tonal navy, enhancing comfort and breathability</li>
+        <li><strong>Fit:</strong> Sculpted slim fit — sharp, tailored, yet unrestricted</li>
+        <li><strong>Construction:</strong> Half-canvas structure for a natural drape and refined longevity</li>
+        <li><strong>Lapel:</strong> Classic notch with subtle hand-finished pick stitching</li>
+        <li><strong>Buttons:</strong> Matte horn-inspired buttons for a grounded, earthy elegance</li>
+        <li><strong>Jacket:</strong> Single-breasted, dual-button front with double vents</li>
+        <li><strong>Waistcoat:</strong> Five-button silhouette with a sculpted waist and pointed hem</li>
+        <li><strong>Trousers:</strong> Mid-rise, tapered leg with cuffed hem — poised for both formality and ease</li>
+        <li><strong>Pockets:</strong> Flap pockets, interior welt pockets, and a ticket pocket for detail connoisseurs</li>
+        <li><strong>Sleeves:</strong> Four functional kissing buttons with tonal stitching</li>
+      </ul>
+      
+      <!-- Book Now Section -->
+      <div class="book-now-section" style="margin-top: 2rem; text-align: center;">
+        <div class="price-display" style="background: linear-gradient(135deg, rgba(191, 161, 106, 0.1) 0%, rgba(139, 115, 85, 0.05) 100%); border: 2px solid rgba(191, 161, 106, 0.3); border-radius: 16px; padding: 2rem; margin-bottom: 2rem;">
+          <div style="font-size: 0.9rem; color: #bfa16a; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">Starting Price</div>
+          <div style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #1a1a1a; font-weight: 700;">$3,200</div>
+          <div style="font-size: 0.85rem; color: #666; margin-top: 0.5rem; font-style: italic;">*Final price may vary based on customizations</div>
+        </div>
+        
+        <button class="book-now-btn" style="background: linear-gradient(135deg, #bfa16a 0%, #8b7355 100%); color: #1a1a1a; border: none; padding: 1.2rem 3rem; border-radius: 12px; font-size: 1.1rem; font-weight: 600; font-family: 'Playfair Display', serif; cursor: pointer; transition: all 0.3s ease; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 4px 20px rgba(191, 161, 106, 0.3);">
+          Book Now
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Gallery functionality
+    const mainImage = document.getElementById('mainImage');
+    const thumbnails = document.querySelectorAll('#thumbnails img');
+    
+    thumbnails.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        mainImage.src = thumb.src;
+        thumbnails.forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active');
+      });
+    });
+
+    function changeImage(src, element) {
+      mainImage.src = src;
+      thumbnails.forEach(t => t.classList.remove('active'));
+      element.classList.add('active');
+    }
+    
+
+  </script>
+</body>
+</html> 

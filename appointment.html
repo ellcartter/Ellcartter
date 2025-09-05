@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, initial-scale=1.0, user-scalable=no">
+  <title>Ellcartter</title>
+  <link rel="icon" type="image/jpeg" href="Ellcartter brand logo  Favicon.jpg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body, html { 
+      height: 100%; 
+      margin: 0; 
+      overflow: hidden; 
+    }
+    .video-bg { 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100vw; 
+      height: 100vh; 
+      z-index: -1; 
+      overflow: hidden; 
+    }
+    .video-bg video { 
+      width: 100vw; 
+      height: 100vh; 
+      object-fit: cover; 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+    }
+    .content { 
+      position: relative; 
+      z-index: 1; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+      color: #fff; 
+      background: rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 2.5rem; margin-bottom: 2rem; margin-top: 1rem; }
+    .glass-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: none !important;
+      border-radius: 18px;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      padding: 2rem 2.5rem;
+      min-width: 320px;
+      max-width: 90vw;
+      color: #fff;
+      font-size: 1.1rem;
+      align-items: center;
+    }
+    .glass-form input, .glass-form textarea, .glass-form select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 0.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.2s, color 0.2s;
+    }
+    .glass-form input:focus, .glass-form textarea:focus, .glass-form select:focus {
+      background: #222;
+      color: #fff;
+    }
+    .glass-form input::placeholder, .glass-form textarea::placeholder {
+      color: #eee;
+      opacity: 1;
+    }
+    .glass-form button {
+      background: #1a1a1a;
+      color: #f5f5f5;
+      border: 1px solid #d4af37;
+      padding: 1.1rem 2.5rem;
+      border-radius: 0;
+      font-size: 0.95rem;
+      font-weight: 400;
+      font-family: 'Playfair Display', serif;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    }
+    
+    .glass-form button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .glass-form button:hover {
+      background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+      border-color: #f4d03f;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    
+    .glass-form button:hover::before {
+      left: 100%;
+    }
+    
+
+  </style>
+</head>
+<body>
+  <div class="video-bg">
+    <video id="bgVideo1" src="video for the background for the  book appointment form 1.mp4" autoplay muted loop playsinline></video>
+    <video id="bgVideo2" src="video for the background for the  book appointment form 2.mp4" muted loop playsinline style="display:none;"></video>
+  </div>
+  <div class="content">
+    <h1>Book Appointment</h1>
+    <form class="glass-form appointment-form" action="https://formspree.io/f/mldlkoyn" method="POST" autocomplete="off">
+
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="date" name="date" placeholder="Preferred Date" required>
+      <input type="time" name="time" placeholder="Preferred Time (24h format)" required>
+      <select name="service_type" required>
+        <option value="" disabled selected>Select Service Type</option>
+        <option value="styling">Styling Advice</option>
+        <option value="custom_design">Custom Design</option>
+        <option value="fitting">Fitting</option>
+        <option value="wardrobe">Wardrobe Planning</option>
+      </select>
+      <textarea name="message" placeholder="Additional notes (optional)" rows="2"></textarea>
+      <button type="submit">Book Appointment</button>
+    </form>
+  </div>
+  <script>
+    // Loop both videos one after another
+    const video1 = document.getElementById('bgVideo1');
+    const video2 = document.getElementById('bgVideo2');
+    
+    console.log('Videos found:', { video1: !!video1, video2: !!video2 });
+    
+    // Function to switch videos
+    function switchVideos() {
+      console.log('Switching videos...');
+      
+      if (currentVideo === video1) {
+        console.log('Switching from video1 to video2');
+        video1.style.display = 'none';
+        video2.style.display = 'block';
+        video2.currentTime = 0;
+        currentVideo = video2;
+        
+        // Force play the second video
+        const playPromise = video2.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => console.log('Video 2 started playing'))
+            .catch(error => {
+              console.error('Error playing video 2:', error);
+              // Fallback: try to restart video 1
+              video2.style.display = 'none';
+              video1.style.display = 'block';
+              video1.currentTime = 0;
+              currentVideo = video1;
+              video1.play();
+            });
+        }
+      } else {
+        console.log('Switching from video2 to video1');
+        video2.style.display = 'none';
+        video1.style.display = 'block';
+        video1.currentTime = 0;
+        currentVideo = video1;
+        
+        // Force play the first video
+        const playPromise = video1.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => console.log('Video 1 started playing'))
+            .catch(error => {
+              console.error('Error playing video 1:', error);
+              // Fallback: try to restart video 2
+              video1.style.display = 'none';
+              video2.style.display = 'block';
+              video2.currentTime = 0;
+              currentVideo = video2;
+              video2.play();
+            });
+        }
+      }
+    }
+    
+    // Initialize video switching
+    let currentVideo = video1;
+    
+    // Add event listeners
+    video1.addEventListener('ended', () => {
+      console.log('Video 1 ended');
+      switchVideos();
+    });
+    
+    video2.addEventListener('ended', () => {
+      console.log('Video 2 ended');
+      switchVideos();
+    });
+    
+    // Add error handling
+    video1.addEventListener('error', (e) => {
+      console.error('Video 1 error:', e);
+    });
+    
+    video2.addEventListener('error', (e) => {
+      console.error('Video 2 error:', e);
+    });
+    
+    // Add load event listeners
+    video1.addEventListener('loadeddata', () => {
+      console.log('Video 1 loaded successfully');
+    });
+    
+    video2.addEventListener('loadeddata', () => {
+      console.log('Video 2 loaded successfully');
+    });
+    
+    // Ensure both videos are loaded and ready
+    video1.load();
+    video2.load();
+    
+    // Start with first video
+    video1.style.display = 'block';
+    video2.style.display = 'none';
+    
+    // Start playing the first video
+    const initialPlay = video1.play();
+    if (initialPlay !== undefined) {
+      initialPlay
+        .then(() => console.log('Initial video 1 started playing'))
+        .catch(error => console.error('Error starting initial video:', error));
+    }
+    
+    // Alternative approach: use timeupdate to detect when video is about to end
+    video1.addEventListener('timeupdate', () => {
+      if (video1.currentTime >= video1.duration - 0.1) {
+        console.log('Video 1 about to end, switching...');
+        switchVideos();
+      }
+    });
+    
+    video2.addEventListener('timeupdate', () => {
+      if (video2.currentTime >= video2.duration - 0.1) {
+        console.log('Video 2 about to end, switching...');
+        switchVideos();
+      }
+    });
+
+    // Form submission handling
+    const form = document.querySelector('.glass-form');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent default form submission
+      
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      
+      // Show loading state
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      
+      // Get form data
+      const formData = new FormData(form);
+      
+      // Submit to Formspree using fetch
+      fetch('https://formspree.io/f/mldlkoyn', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+      .then(response => {
+        if (response.ok) {
+          // Success - redirect to our success page
+          window.location.href = 'success.html';
+        } else {
+          // Error - show error message
+          submitBtn.textContent = 'Error - Try Again';
+          submitBtn.disabled = false;
+          setTimeout(() => {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }, 3000);
+        }
+      })
+      .catch(error => {
+        // Network error
+        submitBtn.textContent = 'Network Error - Try Again';
+        submitBtn.disabled = false;
+        setTimeout(() => {
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        }, 3000);
+      });
+    });
+  </script>
+</body>
+</html> 

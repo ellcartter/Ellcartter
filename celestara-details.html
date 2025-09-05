@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ellcartter</title>
+  <link rel="icon" type="image/jpeg" href="Ellcartter brand logo  Favicon.jpg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f8f6f2 0%, #e9e4dd 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+    .product-details-container {
+      max-width: 1100px;
+      margin: 60px auto;
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(191,161,106,0.10), 0 1.5px 8px rgba(139,115,85,0.07);
+      padding: 48px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      z-index: 1;
+    }
+    .product-gallery {
+      flex: 1 1 350px;
+      min-width: 320px;
+    }
+    .product-gallery-main {
+      width: 100%;
+      height: 440px;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(191,161,106,0.08);
+      margin-bottom: 18px;
+      object-fit: contain;
+      background: #f3efe7;
+      display: block;
+    }
+    .product-gallery-thumbnails {
+      display: flex;
+      gap: 12px;
+    }
+    .product-gallery-thumbnails img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border 0.2s;
+      background: #f3efe7;
+    }
+    .product-gallery-thumbnails img.active {
+      border: 2px solid #bfa16a;
+    }
+    .product-info {
+      flex: 2 1 400px;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .product-name {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5em;
+      font-family: 'Playfair Display', serif;
+      color: #1a1a1a;
+    }
+    .product-description {
+      font-size: 1.13rem;
+      color: #444;
+      margin-bottom: 1em;
+    }
+    .product-details-list {
+      list-style: disc inside;
+      margin-bottom: 1.5em;
+      color: #222;
+      font-size: 1.05rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 32px;
+      color: #bfa16a;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.08rem;
+      transition: color 0.2s;
+      margin-left: 40px;
+      margin-top: 24px;
+      z-index: 2;
+      position: relative;
+    }
+    .back-link:hover {
+      color: #7a5c1c;
+    }
+    #particle-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .product-media {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .product-gallery-main, .product-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.3s ease;
+      background: #f3efe7;
+    }
+    .product-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+    }
+    .product-gallery:hover .product-video {
+      opacity: 1;
+    }
+    @media (max-width: 900px) {
+      .product-details-container {
+        flex-direction: column;
+        padding: 24px 8px;
+        gap: 24px;
+      }
+      .back-link { margin-left: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particle-bg"></canvas>
+  <a href="index.html" class="back-link">&larr; Back to Collection</a>
+  <div class="product-details-container">
+    <div class="product-gallery">
+      <div class="product-media">
+        <img id="mainImage" class="product-gallery-main" src="Celestara 1.jpg" alt="Celestara main image">
+      </div>
+      <div id="thumbnails" class="product-gallery-thumbnails">
+        <img src="Celestara 1.jpg" alt="Celestara view 1" class="active" onclick="document.getElementById('mainImage').src='Celestara 1.jpg'">
+        <img src="Celestara 2.jpg" alt="Celestara view 2" onclick="document.getElementById('mainImage').src='Celestara 2.jpg'">
+        <img src="Celestara 3.jpg" alt="Celestara view 3" onclick="document.getElementById('mainImage').src='Celestara 3.jpg'">
+        <img src="Celestara 4.jpg" alt="Celestara view 4" onclick="document.getElementById('mainImage').src='Celestara 4.jpg'">
+      </div>
+    </div>
+    <div class="product-info">
+      <h1 class="product-name">Celestara</h1>
+      <p class="product-description">
+        The Celestara embodies celestial elegance with its ethereal design and sophisticated craftsmanship. This stunning piece features a flowing silhouette that captures the essence of cosmic beauty, combining luxurious fabrics with intricate detailing to create a truly mesmerizing ensemble.
+      </p>
+      <ul class="product-details-list">
+        <li><strong>Fabric:</strong> Premium silk blend with subtle metallic accents</li>
+        <li><strong>Design:</strong> Flowing celestial-inspired silhouette with cosmic motifs</li>
+        <li><strong>Color:</strong> Ethereal silver-blue with shimmering highlights</li>
+        <li><strong>Details:</strong> Hand-embroidered star patterns and celestial elements</li>
+        <li><strong>Fit:</strong> Elegant draped fit that flows with movement</li>
+        <li><strong>Lining:</strong> Smooth satin lining for comfort and luxury</li>
+        <li><strong>Closure:</strong> Hidden magnetic closure for seamless elegance</li>
+        <li><strong>Pockets:</strong> Discreet side pockets with embroidered accents</li>
+      </ul>
+      
+      <!-- Book Now Section -->
+      <div class="book-now-section" style="margin-top: 2rem; text-align: center;">
+        <div class="price-display" style="background: linear-gradient(135deg, rgba(191, 161, 106, 0.1) 0%, rgba(139, 115, 85, 0.05) 100%); border: 2px solid rgba(191, 161, 106, 0.3); border-radius: 16px; padding: 2rem; margin-bottom: 2rem;">
+          <div style="font-size: 0.9rem; color: #bfa16a; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">Starting Price</div>
+          <div style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #1a1a1a; font-weight: 700;">$1,850</div>
+          <div style="font-size: 0.85rem; color: #666; margin-top: 0.5rem; font-style: italic;">*Final price may vary based on customizations</div>
+        </div>
+        
+        <button class="book-now-btn" style="background: linear-gradient(135deg, #bfa16a 0%, #8b7355 100%); color: #1a1a1a; border: none; padding: 1.2rem 3rem; border-radius: 12px; font-size: 1.1rem; font-weight: 600; font-family: 'Playfair Display', serif; cursor: pointer; transition: all 0.3s ease; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 4px 20px rgba(191, 161, 106, 0.3);">
+          Book Now
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Floating particles effect
+    const canvas = document.getElementById('particle-bg');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    // Brighter rose gold tones
+    const colors = ['#ffb7b2', '#ff8da1', '#ffc1cc', '#f7a8a4', '#ffd1dc', '#e6b7a9', '#b76e79'];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function createParticle() {
+      const size = Math.random() * 1.8 + 1.2;
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.03,
+        vy: (Math.random() - 0.5) * 0.03 - 0.015,
+        size,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 0,
+        maxAlpha: Math.random() * 0.3 + 0.22,
+        fadeIn: true
+      };
+    }
+    function initParticles() {
+      particles = [];
+      const count = Math.floor(window.innerWidth / 18);
+      for (let i = 0; i < count; i++) {
+        particles.push(createParticle());
+      }
+    }
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        // Fade in/out logic
+        if (p.fadeIn && p.alpha < p.maxAlpha) {
+          p.alpha += 0.008;
+          if (p.alpha > p.maxAlpha) p.alpha = p.maxAlpha;
+        } else if (!p.fadeIn && p.alpha > 0) {
+          p.alpha -= 0.008;
+          if (p.alpha < 0) p.alpha = 0;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, 2 * Math.PI);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 2;
+        ctx.fill();
+        ctx.restore();
+        p.x += p.vx;
+        p.y += p.vy;
+        // If particle is leaving, start fading out
+        if (
+          p.x < -10 || p.x > canvas.width + 10 ||
+          p.y < -10 || p.y > canvas.height + 10
+        ) {
+          p.fadeIn = false;
+        }
+        // If fully faded out, respawn at opposite edge and fade in
+        if (p.alpha <= 0 && !p.fadeIn) {
+          // Respawn at opposite edge for smoothness
+          if (p.x < -10) p.x = canvas.width + 5;
+          if (p.x > canvas.width + 10) p.x = -5;
+          if (p.y < -10) p.y = canvas.height + 5;
+          if (p.y > canvas.height + 10) p.y = -5;
+          p.y = Math.max(0, Math.min(canvas.height, p.y));
+          p.x = Math.max(0, Math.min(canvas.width, p.x));
+          p.vx = (Math.random() - 0.5) * 0.03;
+          p.vy = (Math.random() - 0.5) * 0.03 - 0.015;
+          p.size = Math.random() * 1.8 + 1.2;
+          p.color = colors[Math.floor(Math.random() * colors.length)];
+          p.maxAlpha = Math.random() * 0.3 + 0.22;
+          p.fadeIn = true;
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+    initParticles();
+    drawParticles();
+    
+
+  </script>
+</body>
+</html> 

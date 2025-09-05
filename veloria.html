@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ellcartter</title>
+    <link rel="icon" type="image/jpeg" href="Ellcartter brand logo  Favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+        
+        .main-content {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            width: 100%;
+        }
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+            margin-top: 10px;
+            width: 100%;
+            text-align: center;
+        }
+        .logo {
+            margin-bottom: 12px;
+        }
+        
+        .collection-title {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            color: #8b7355;
+            font-weight: 600;
+            text-align: center;
+            text-shadow: 0 2px 12px #000a;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .collection-desc {
+            font-size: 1rem;
+            color: #e0e0e0;
+            text-align: center;
+            margin-bottom: 20px;
+            max-width: 900px;
+            text-shadow: 0 2px 8px #000a;
+        }
+        
+        .product-media {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .product-image, .product-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+        .product-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .product-card:hover .product-image {
+            opacity: 0;
+        }
+        .product-card:hover .product-video {
+            opacity: 1;
+        }
+        .product-detail-container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            margin: 0 auto;
+
+        
+            flex: 1;
+            min-height: 600px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Enquiry Modal Styles */
+        .enquiry-modal {
+            max-width: 750px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(30, 30, 30, 0.98) 100%);
+            border: 3px solid #bfa16a;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5), 0 15px 40px rgba(139, 115, 85, 0.3), inset 0 0 50px rgba(191, 161, 106, 0.1);
+        }
+
+        .enquiry-content {
+            padding: 60px 70px;
+        }
+
+        .quote-section {
+            margin-bottom: 45px;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #bfa16a;
+            line-height: 1.3;
+            font-style: italic;
+            margin: 0;
+            text-shadow: none;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .quote-text:hover {
+            color: #ffffff;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 0 30px rgba(255, 255, 255, 0.4),
+                0 0 40px rgba(191, 161, 106, 0.3);
+            transform: scale(1.02);
+        }
+
+        .divider {
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(135deg, #bfa16a 0%, #8b7355 100%);
+            margin: 45px auto;
+            border-radius: 3px;
+            box-shadow: 0 4px 15px rgba(191, 161, 106, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .divider:hover {
+            box-shadow: 
+                0 0 15px rgba(191, 161, 106, 0.8),
+                0 0 30px rgba(191, 161, 106, 0.6),
+                0 0 45px rgba(191, 161, 106, 0.4);
+            transform: scale(1.1);
+        }
+
+        .intro-section {
+            margin-bottom: 55px;
+        }
+
+        .intro-text {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            line-height: 1.5;
+            margin: 0;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-shadow: none;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .intro-text:hover {
+            color: #ffffff;
+            text-shadow: 
+                0 0 8px rgba(255, 255, 255, 0.8),
+                0 0 16px rgba(255, 255, 255, 0.6),
+                0 0 24px rgba(255, 255, 255, 0.4);
+            transform: scale(1.01);
+        }
+
+        .contact-section {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            background: linear-gradient(135deg, rgba(40, 40, 40, 0.9) 0%, rgba(50, 50, 50, 0.95) 100%);
+            padding: 40px;
+            border-radius: 25px;
+            border: 3px solid #bfa16a;
+            box-shadow: inset 0 0 30px rgba(191, 161, 106, 0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-label {
+            font-size: 1rem;
+            color: #bfa16a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            text-shadow: none;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .contact-label:hover {
+            color: #ffffff;
+            text-shadow: 
+                0 0 6px rgba(255, 255, 255, 0.8),
+                0 0 12px rgba(255, 255, 255, 0.6),
+                0 0 18px rgba(255, 255, 255, 0.4);
+        }
+
+        .contact-value {
+            font-size: 1.7rem;
+            color: #e0e0e0;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            padding: 12px 0;
+            transition: all 0.4s ease;
+            text-shadow: none;
+            cursor: pointer;
+        }
+
+        .contact-value:hover {
+            color: #ffffff;
+            text-shadow: 
+                0 0 8px rgba(255, 255, 255, 0.8),
+                0 0 16px rgba(255, 255, 255, 0.6),
+                0 0 24px rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+        .product-image-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(248, 248, 248, 0.9);
+        }
+        .main-product-image {
+            max-width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .thumbnail {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .thumbnail.active {
+            border-color: #8b7355;
+        }
+        .product-details-section {
+            flex: 1;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+        .product-description {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .product-specs {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .product-specs li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 1rem;
+        }
+        .product-specs li:last-child {
+            border-bottom: none;
+        }
+        .spec-label {
+            font-weight: bold;
+            color: #333;
+            margin-right: 10px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            row-gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            margin-top: 40px;
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+            align-items: start;
+            justify-items: center;
+            min-height: 0;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(139, 115, 85, 0.5) transparent;
+            width: 100%;
+        }
+        .product-card {
+            background: linear-gradient(145deg, rgba(35, 35, 35, 0.15), rgba(45, 45, 45, 0.12));
+            border-radius: 20px;
+            overflow: visible !important;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.5);
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            cursor: pointer;
+            border: 1px solid rgba(139, 115, 85, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 25px !important;
+            min-height: 420px !important;
+            width: 100% !important;
+            max-width: 380px !important;
+            position: relative !important;
+            transition: all 0.4s cubic-bezier(0.4, 0.2, 1);
+            transform: translateY(0);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.7), 0 0 30px rgba(139, 115, 85, 0.4);
+            border-color: rgba(139, 115, 85, 0.8);
+        }
+        
+        .product-card:active {
+            transform: translateY(-6px);
+            transition: all 0.1s ease;
+        }
+        .product-image {
+            width: 100%;
+            max-width: 380px;
+            height: 320px;
+            object-fit: contain;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            filter: brightness(1.05) contrast(1.1);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-video {
+            width: 100%;
+            max-width: 380px;
+            height: 320px;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            filter: brightness(1.05) contrast(1.1);
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.03);
+            filter: brightness(1.1) contrast(1.15);
+        }
+        .product-name {
+            color: #8b7355 !important;
+            font-size: 1.4rem !important;
+            font-weight: 700 !important;
+            text-align: center !important;
+            margin-top: 20px !important;
+            padding: 15px 12px !important;
+            line-height: 1.3 !important;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.95), 0 0 25px rgba(139, 115, 85, 0.8) !important;
+            font-family: 'Playfair Display', serif !important;
+            letter-spacing: 1.8px !important;
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.8)) !important;
+            border-radius: 15px !important;
+            border: 3px solid #8b7355 !important;
+            backdrop-filter: blur(10px) !important;
+            position: relative !important;
+            z-index: 999 !important;
+            width: 95% !important;
+            max-width: 300px !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 50px rgba(139, 115, 85, 0.6) !important;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        /* Book Now Button */
+        .book-now-btn {
+            background: #1a1a1a;
+            color: #f5f5f5;
+            border: 1px solid #d4af37;
+            padding: 18px 36px;
+            border-radius: 0;
+            font-size: 0.95rem;
+            font-weight: 400;
+            font-family: 'Playfair Display', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+        
+        .book-now-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .book-now-btn:hover {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-color: #f4d03f;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        
+        .book-now-btn:hover::before {
+            left: 100%;
+        }
+        
+        .book-now-btn:active {
+            transform: translateY(0);
+            transition: all 0.1s ease;
+        }
+
+        /* Button Container */
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: rgba(0,0,0,0) !important;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .modal.show {
+            opacity: 1;
+            background: rgba(0,0,0,0.3) !important;
+        }
+        .modal-content {
+            background: rgba(0, 0, 0, 0.2) !important;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 18px;
+            max-width: 1200px;
+            width: 95vw;
+            height: auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2) !important;
+            border: 1px solid rgba(139, 115, 85, 0.2) !important;
+            backdrop-filter: blur(12px) !important;
+            overflow: hidden;
+            transform: scale(0.8) translateY(50px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .modal.show .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        .modal-image-container {
+            position: relative;
+            width: 50%;
+            max-width: 700px;
+            height: 650px;
+             border-radius: 12px;
+             overflow: hidden;
+             flex-shrink: 0;
+             background: rgba(0, 0, 0, 0.15);
+             display: flex;
+             flex-direction: column;
+             align-items: center;
+             justify-content: center;
+             padding: 20px;
+             backdrop-filter: blur(8px);
+             transition: all 0.3s ease;
+         }
+         
+         .modal-image-container.loading {
+             background: rgba(0, 0, 0, 0.25);
+             backdrop-filter: blur(12px);
+         }
+         
+         .image-navigation {
+             position: absolute;
+             top: 50%;
+             transform: translateY(-50%);
+             width: 100%;
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             padding: 0 20px;
+             z-index: 10;
+         }
+         
+                           .nav-arrow {
+            background: rgba(139, 115, 85, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: scale(1);
+            will-change: transform, opacity, background;
+        }
+        
+        .nav-arrow:hover:not(:disabled) {
+            opacity: 1;
+            transform: scale(1.1);
+            background: rgba(139, 115, 85, 1);
+            box-shadow: 0 4px 12px rgba(139, 115, 85, 0.4);
+        }
+        
+        .nav-arrow:active:not(:disabled) {
+            transform: scale(0.95);
+            transition: all 0.1s ease;
+        }
+        
+        .nav-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            background: rgba(139, 115, 85, 0.4);
+            transform: scale(0.9);
+        }
+         
+                           .image-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 1;
+            will-change: transform, opacity;
+        }
+        .modal-image {
+            width: 100%;
+            height: 500px;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            filter: brightness(1.02) contrast(1.05);
+            position: relative;
+            opacity: 0;
+            transform: scale(0.92) translateY(15px) rotateX(2deg);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform, opacity, filter;
+        }
+        .modal-image.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0) rotateX(0deg);
+        }
+        
+        .modal-image.loading {
+            opacity: 0.6;
+            filter: brightness(0.7) contrast(0.8) blur(1px);
+            transform: scale(0.95) translateY(8px) rotateX(1deg);
+        }
+        
+        .modal-image.fade-out {
+            opacity: 0;
+            transform: scale(0.88) translateY(20px) rotateX(3deg);
+            filter: brightness(0.6) contrast(0.7) blur(2px);
+        }
+
+                 .modal-details {
+             flex: 1;
+             text-align: left;
+             padding: 30px;
+             background: rgba(0, 0, 0, 0.18);
+             border-radius: 12px;
+             backdrop-filter: blur(10px);
+             display: flex;
+             flex-direction: column;
+             gap: 20px;
+             box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+             max-height: 650px;
+             overflow-y: auto;
+             scrollbar-width: thin;
+             scrollbar-color: rgba(139, 115, 85, 0.5) transparent;
+         }
+         
+         .modal-details::-webkit-scrollbar {
+             width: 6px;
+         }
+         
+         .modal-details::-webkit-scrollbar-track {
+             background: transparent;
+         }
+         
+         .modal-details::-webkit-scrollbar-thumb {
+             background: rgba(139, 115, 85, 0.5);
+             border-radius: 3px;
+         }
+         
+                 .modal-details::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 115, 85, 0.7);
+        }
+        
+        /* Size Chart Button */
+                 .size-chart-btn {
+             background: linear-gradient(145deg, rgba(139, 115, 85, 0.9), rgba(139, 115, 85, 0.7));
+             color: #fff;
+             border: 2px solid rgba(139, 115, 85, 0.8);
+             padding: 12px 24px;
+             border-radius: 8px;
+             font-size: 1rem;
+             font-weight: 600;
+             cursor: pointer;
+             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+             backdrop-filter: blur(10px);
+             box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+         }
+        
+        .size-chart-btn:hover {
+            background: linear-gradient(145deg, rgba(139, 115, 85, 1), rgba(139, 115, 85, 0.9));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 20px rgba(139, 115, 85, 0.3);
+            border-color: rgba(139, 115, 85, 1);
+        }
+        
+                 .size-chart-btn:active {
+             transform: translateY(0);
+             transition: all 0.1s ease;
+         }
+        
+        /* Size Chart Modal */
+        .size-chart-modal {
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(139, 115, 85, 0.5) transparent;
+            display: flex;
+            flex-direction: column;
+            margin: 0 auto;
+            align-self: center;
+            justify-self: center;
+        }
+        
+        .size-chart-modal::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .size-chart-modal::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+        
+        .size-chart-modal::-webkit-scrollbar-thumb {
+            background: rgba(139, 115, 85, 0.6);
+            border-radius: 4px;
+        }
+        
+        .size-chart-modal::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 115, 85, 0.8);
+        }
+        
+        .size-chart-container {
+            padding: 20px 20px 40px 20px;
+            overflow-y: auto;
+            flex: 1;
+            max-height: calc(90vh - 60px);
+        }
+        
+        .size-chart-title {
+            font-size: 2.2rem;
+            color: #8b7355;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        .size-chart-subtitle {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .size-chart-table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            max-width: 100%;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(139, 115, 85, 0.5) transparent;
+            min-width: 800px;
+        }
+        
+        .size-chart-table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .size-chart-table-container::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+        
+        .size-chart-table-container::-webkit-scrollbar-thumb {
+            background: rgba(139, 115, 85, 0.6);
+            border-radius: 4px;
+        }
+        
+        .size-chart-table-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 115, 85, 0.8);
+        }
+        
+        .size-chart-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .size-chart-table th {
+            background: rgba(139, 115, 85, 0.8);
+            color: #fff;
+            padding: 15px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 2px solid rgba(139, 115, 85, 0.6);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .size-chart-table td {
+            padding: 12px 10px;
+            text-align: center;
+            color: #e0e0e0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        .size-chart-table tr:hover {
+            background: rgba(139, 115, 85, 0.1);
+        }
+        
+        .size-chart-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .size-chart-table tr:nth-child(even):hover {
+            background: rgba(139, 115, 85, 0.15);
+        }
+        
+        .size-chart-tips {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 115, 85, 0.3);
+        }
+        
+        .size-chart-tips h3 {
+            color: #8b7355;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .size-chart-tips ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .size-chart-tips li {
+            color: #e0e0e0;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .size-chart-tips li:last-child {
+            border-bottom: none;
+        }
+        
+        .size-chart-tips li:before {
+            content: "•";
+            color: #8b7355;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .modal-details-content {
+            display: flex;
+            gap: 30px;
+            flex: 1;
+        }
+        .modal-details-left {
+            flex: 1;
+        }
+        .modal-details-right {
+            flex: 1;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .modal-title {
+            font-size: 2.2rem;
+            color: #8b7355 !important;
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.9);
+            z-index: 2;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.2;
+            max-width: 100%;
+            letter-spacing: 1px;
+        }
+        .modal-desc {
+            color: #ffffff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.8);
+        }
+                                   .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1);
+            opacity: 0.8;
+            z-index: 1000;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+        }
+        
+        .close:hover {
+            transform: scale(1.1);
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .modal-product-name {
+            color: #8b7355;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 18px 0 10px 0;
+            padding: 12px 10px;
+            line-height: 1.2;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.95), 0 0 25px rgba(139, 115, 85, 0.8);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1.2px;
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.8));
+            border-radius: 10px;
+            border: 2px solid #8b7355;
+            backdrop-filter: blur(6px);
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7), 0 0 40px rgba(139, 115, 85, 0.5);
+        }
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 10px;
+                justify-content: flex-start;
+            }
+             .collection-title {
+                 font-size: 2rem;
+             }
+             .collection-desc {
+                 font-size: 0.9rem;
+             }
+             .product-image, .modal-image {
+                 height: 180px;
+             }
+             .modal-content {
+                 padding: 18px 6px 12px 6px;
+                 flex-direction: column;
+                 gap: 20px;
+             }
+             .modal-title {
+                 font-size: 1.8rem;
+                 line-height: 1.1;
+             }
+             .modal-image-container {
+                 width: 100%;
+                 height: 400px;
+             }
+             .modal-details {
+                 padding: 20px;
+                 max-height: 500px;
+                 overflow-y: auto;
+             }
+             
+             .size-chart-btn {
+                 padding: 10px 20px;
+                 font-size: 0.9rem;
+                 margin-top: 15px;
+             }
+             
+            .size-chart-modal {
+                max-width: 95vw;
+                max-height: 95vh;
+                margin: 0 auto;
+                align-self: center;
+                justify-self: center;
+            }
+             
+             .size-chart-container {
+                 max-height: calc(95vh - 60px);
+             }
+             
+             .size-chart-title {
+                 font-size: 1.8rem;
+             }
+             
+             .size-chart-subtitle {
+                 font-size: 1rem;
+             }
+             
+             .size-chart-table th,
+             .size-chart-table td {
+                 padding: 8px 6px;
+                 font-size: 0.8rem;
+             }
+             
+             .size-chart-table-container {
+                 min-width: 600px;
+                 overflow-x: auto;
+             }
+             
+             .size-chart-tips {
+                 padding: 20px;
+             }
+             
+             .size-chart-tips h3 {
+                 font-size: 1.2rem;
+             }
+             
+             .size-chart-tips li {
+                 font-size: 0.85rem;
+             }
+             .modal-details-content {
+                 flex-direction: column;
+                 gap: 20px;
+             }
+             .modal-details-left,
+             .modal-details-right {
+                 flex: none;
+             }
+             
+             .product-name {
+                 font-size: 1.1rem;
+                 margin-top: 15px;
+                 padding: 12px 8px;
+                 letter-spacing: 1px;
+                 width: 95%;
+                 max-width: 280px;
+                 font-weight: 600;
+             }
+             
+             .products-grid {
+                   grid-template-columns: repeat(2, 1fr);
+                   gap: 25px;
+                   padding: 0 15px;
+                   height: calc(100vh - 120px);
+                   justify-items: center;
+               }
+               
+               .product-card {
+                   padding-bottom: 15px;
+                   min-height: 380px;
+               }
+               
+               .product-image {
+                   height: 300px;
+                   max-width: 320px;
+               }
+              
+              
+        }
+
+        @media (max-width: 400px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0 10px;
+            }
+            
+            .product-card {
+                min-height: 350px;
+            }
+            
+            .product-image {
+                height: 250px;
+                max-width: 280px;
+            }
+        }
+
+        
+        /* Natural image enhancement */
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.05 0"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.1"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        
+        .modal-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><filter id="noise2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.03 0"/></filter><rect width="100" height="100" filter="url(%23noise2)" opacity="0.2"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.2;
+        }
+
+
+
+
+        .modal-content, .popup-content {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+            /* Remove any fixed width/height or max-width/max-height that restricts size */
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 10000;
+        }
+        
+
+        /* Video Background Styles */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+    </style>
+</head>
+  <body style="margin:0; background:#000;">
+    <!-- Background Video Container -->
+    <div class="video-background">
+             <video autoplay muted id="bgVideo" preload="auto" playsinline>
+         <source src="veloria background video 1.mp4" type="video/mp4">
+         Your browser does not support the video tag.
+       </video>
+      <div class="video-overlay"></div>
+    </div>
+    
+
+    
+    <div class="main-content">
+        <div class="header">
+            <div class="logo">
+                <svg width="70" height="70" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="30" cy="30" r="28" stroke="#8b7355" stroke-width="4" fill="#232323"/>
+                    <text x="50%" y="54%" text-anchor="middle" fill="#8b7355" font-size="20" font-family="serif" font-weight="bold" dy=".3em">VL</text>
+                </svg>
+            </div>
+            <div class="collection-title">Veloria</div>
+            <div class="collection-desc">Elegance Woven in Silence</div>
+        </div>
+                 
+         
+         <div class="products-grid">
+                           <div class="product-card" data-index="0">
+                  <div class="product-media">
+                      <img src="Celestara 1.jpg" alt="Celestara" class="product-image">
+                      <video class="product-video" muted loop preload="metadata">
+                          <source src="Celestara video 1.mp4" type="video/mp4">
+                      </video>
+                  </div>
+                  <div class="product-name">Celestara</div>
+              </div>
+              <div class="product-card" data-index="1">
+                  <div class="product-media">
+                      <img src="Seraphine Eclipse 1.jpg" alt="Seraphine Eclipse" class="product-image">
+                      <video class="product-video" muted loop preload="metadata">
+                          <source src="Seraphine Eclipse video 1.mp4" type="video/mp4">
+                      </video>
+                  </div>
+                  <div class="product-name">Seraphine Eclipse</div>
+              </div>
+             <div class="product-card" data-index="2">
+                 <div class="product-media">
+                     <img src="Celestia Noire 1.jpg" alt="Celestia Noire" class="product-image">
+                     <video class="product-video" muted loop preload="metadata">
+                         <source src="Celestia Noire video 1.mp4" type="video/mp4">
+                     </video>
+                 </div>
+                 <div class="product-name">Celestia Noire</div>
+             </div>
+              <div class="product-card" data-index="3">
+                  <div class="product-media">
+                      <img src="Seraphine Eclipse - Royal Collar Edition 1.jpg" alt="Seraphine Eclipse Royal Collar Edition" class="product-image">
+                      <video class="product-video" muted loop preload="metadata">
+                          <source src="Seraphine Eclipse - Royal Collar Edition video 1.mp4" type="video/mp4">
+                      </video>
+                  </div>
+                  <div class="product-name">Seraphine Eclipse – Royal Collar Edition</div>
+              </div>
+              <div class="product-card" data-index="4">
+                  <div class="product-media">
+                      <img src="Aurelia Noctis 1.jpg" alt="Aurelia Noctis" class="product-image">
+                      <video class="product-video" muted loop preload="metadata">
+                          <source src="Aurelia Noctis video 1.mp4" type="video/mp4">
+                      </video>
+                  </div>
+                  <div class="product-name">Aurelia Noctis</div>
+              </div>
+              <div class="product-card" data-index="5">
+                  <div class="product-media">
+                      <img src="Aurora Eclat 1.jpg" alt="Aurora Éclat" class="product-image">
+                      <video class="product-video" muted loop preload="metadata">
+                          <source src="Aurora Eclat video 1.mp4" type="video/mp4">
+                      </video>
+                  </div>
+                  <div class="product-name">Aurora Éclat</div>
+              </div>
+         </div>
+    </div>
+    <!-- Modal for product details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <button class="close" id="closeModal">&times;</button>
+            <div class="modal-image-container">
+                 <img src="" alt="" class="modal-image active" id="modalMainImage">
+                 <div class="image-navigation">
+                     <button class="nav-arrow" id="prevImage">‹</button>
+                     <button class="nav-arrow" id="nextImage">›</button>
+                 </div>
+                 <div class="image-counter" id="imageCounter">1 / 1</div>
+             </div>
+
+            <div class="modal-details">
+                <div id="modalTitle" class="modal-title"></div>
+                <div class="modal-details-content">
+                                         <div class="modal-details-left">
+                         <div id="modalDesc" class="modal-desc"></div>
+                         <div class="button-container">
+                             <button class="size-chart-btn" onclick="openSizeChart()">View Size Chart</button>
+                             <button class="book-now-btn" onclick="openEnquiryModal()">Enquire</button>
+                         </div>
+                     </div>
+                    <div class="modal-details-right">
+                        <ul class="product-specs" id="modalSpecs"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Size Chart Modal -->
+    <div id="sizeChartModal" class="modal">
+        <div class="modal-content size-chart-modal">
+            <button class="close" id="closeSizeChart">&times;</button>
+            <div class="size-chart-container">
+                <h2 class="size-chart-title">Size Chart</h2>
+                
+                <div class="size-chart-table-container">
+                    <table class="size-chart-table">
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>Bust (inches)</th>
+                                <th>Waist (inches)</th>
+                                <th>Hips (inches)</th>
+                                <th>Shoulder (inches)</th>
+                                <th>Sleeve Length (inches)</th>
+                                <th>Dress Length (inches)</th>
+                                <th>Back Length (inches)</th>
+                                <th>Armhole (inches)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>XS</strong></td>
+                                <td>32-34</td>
+                                <td>26-28</td>
+                                <td>34-36</td>
+                                <td>14-14.5</td>
+                                <td>22-22.5</td>
+                                <td>58-60</td>
+                                <td>16-17</td>
+                                <td>8-8.5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>S</strong></td>
+                                <td>34-36</td>
+                                <td>28-30</td>
+                                <td>36-38</td>
+                                <td>14.5-15</td>
+                                <td>22.5-23</td>
+                                <td>60-62</td>
+                                <td>17-18</td>
+                                <td>8.5-9</td>
+                            </tr>
+                            <tr>
+                                <td><strong>M</strong></td>
+                                <td>36-38</td>
+                                <td>30-32</td>
+                                <td>38-40</td>
+                                <td>15-15.5</td>
+                                <td>23-23.5</td>
+                                <td>62-64</td>
+                                <td>18-19</td>
+                                <td>9-9.5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>L</strong></td>
+                                <td>38-40</td>
+                                <td>32-34</td>
+                                <td>40-42</td>
+                                <td>15.5-16</td>
+                                <td>23.5-24</td>
+                                <td>64-66</td>
+                                <td>19-20</td>
+                                <td>9.5-10</td>
+                            </tr>
+                            <tr>
+                                <td><strong>XL</strong></td>
+                                <td>40-42</td>
+                                <td>34-36</td>
+                                <td>42-44</td>
+                                <td>16-16.5</td>
+                                <td>24-24.5</td>
+                                <td>66-68</td>
+                                <td>20-21</td>
+                                <td>10-10.5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>XXL</strong></td>
+                                <td>42-44</td>
+                                <td>36-38</td>
+                                <td>44-46</td>
+                                <td>16.5-17</td>
+                                <td>24.5-25</td>
+                                <td>68-70</td>
+                                <td>21-22</td>
+                                <td>10.5-11</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="size-chart-tips">
+                    <h3>Size Guide Tips</h3>
+                    <ul>
+                        <li>Measure your bust at the fullest point, keeping the tape horizontal and not too tight</li>
+                        <li>For waist, measure around your natural waistline (usually at the narrowest part)</li>
+                        <li>Hips should be measured at the fullest part of your hips and buttocks</li>
+                        <li>Shoulder measurement should be taken from shoulder tip to shoulder tip across the back</li>
+                        <li>Dress length is measured from the shoulder to the desired hemline</li>
+                        <li>Back length is measured from the base of the neck to the desired back opening</li>
+                        <li>All measurements are in inches</li>
+                        <li>For the best fit, we recommend professional measurements by our stylists</li>
+                        <li>Consider your preferred fit - our gowns can be tailored for a more fitted or relaxed silhouette</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enquiry Modal -->
+    <div id="enquiryModal" class="modal">
+        <div class="modal-content enquiry-modal">
+            <button class="close" id="closeEnquiry">&times;</button>
+            <div class="enquiry-content">
+                                    <div class="quote-section">
+                        <h2 class="quote-text">Ellcartter is not an invitation to all — it is a conversation held only with the discerning.</h2>
+                    </div>
+                
+                <div class="divider"></div>
+                
+                <div class="intro-section">
+                    <p class="intro-text">To request a private consultation or to enquire about a creation, please contact our concierge directly.</p>
+                </div>
+                
+                <div class="contact-section">
+                    <div class="contact-item">
+                        <span class="contact-label">Private Line:</span>
+                        <span class="contact-value">+91-7249937186</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Concierge Email:</span>
+                        <span class="contact-value">ellcartter@ellcartter.info</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+                 // Video looping functionality
+        const videos = [
+            'veloria background video 1.mp4',
+            'veloria background video 2.mp4'
+        ];
+        
+        let currentVideoIndex = 0;
+        const bgVideo = document.getElementById('bgVideo');
+        
+        function playNextVideo() {
+            // Reset to first video if we've reached the end
+            if (currentVideoIndex >= videos.length) {
+                currentVideoIndex = 0;
+            }
+            
+            console.log('Playing video:', videos[currentVideoIndex], 'Index:', currentVideoIndex);
+            
+            bgVideo.src = videos[currentVideoIndex];
+            bgVideo.load();
+            
+            // Wait for video to be ready before playing
+            bgVideo.addEventListener('canplaythrough', function onCanPlay() {
+                bgVideo.removeEventListener('canplaythrough', onCanPlay);
+                bgVideo.play().catch(e => {
+                    console.log('Video play failed, trying next:', e);
+                    currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+                    setTimeout(playNextVideo, 100);
+                });
+            }, { once: true });
+            
+            // Fallback if canplaythrough doesn't fire
+            setTimeout(() => {
+                if (bgVideo.readyState < 3) {
+                    console.log('Video not ready, trying next');
+                    currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+                    playNextVideo();
+                }
+            }, 2000);
+        }
+        
+        bgVideo.addEventListener('ended', () => {
+            console.log('Video ended, switching to next');
+            // Move to next video and loop back to first if needed
+            currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+            playNextVideo();
+        });
+        
+        bgVideo.addEventListener('error', () => {
+            console.log('Video error, trying next');
+            // If current video fails, try next one
+            currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+            setTimeout(playNextVideo, 100);
+        });
+        
+        // Start with the first video
+        playNextVideo();
+
+        let currentImageIndex = 0;
+        let currentProductImages = [];
+        let currentProductId = '';
+        
+        // Function to change image
+        function changeImage(newIndex) {
+            const modalImage = document.getElementById('modalMainImage');
+            const imageCounter = document.getElementById('imageCounter');
+            const prevBtn = document.getElementById('prevImage');
+            const nextBtn = document.getElementById('nextImage');
+            const imageContainer = document.querySelector('.modal-image-container');
+            
+            if (newIndex < 0 || newIndex >= currentProductImages.length) return;
+            
+            // Add smooth fade out effect with enhanced transforms
+            modalImage.classList.add('fade-out');
+            imageContainer.classList.add('loading');
+            
+            // Change image source after fade out
+            setTimeout(() => {
+                modalImage.src = currentProductImages[newIndex];
+                currentImageIndex = newIndex;
+                
+                // Add loading state
+                modalImage.classList.remove('fade-out');
+                modalImage.classList.add('loading');
+                
+                // Update counter with smooth transition
+                imageCounter.style.opacity = '0';
+                imageCounter.style.transform = 'translateY(-8px) scale(0.95)';
+                
+                setTimeout(() => {
+                    imageCounter.textContent = `${currentImageIndex + 1} / ${currentProductImages.length}`;
+                    imageCounter.style.opacity = '1';
+                    imageCounter.style.transform = 'translateY(0) scale(1)';
+                }, 150);
+                
+                // Update button states with smooth transitions
+                prevBtn.disabled = currentImageIndex === 0;
+                nextBtn.disabled = currentImageIndex === currentProductImages.length - 1;
+                
+                // Wait for image to load, then add smooth fade in effect
+                modalImage.onload = function() {
+                    modalImage.classList.remove('loading');
+                    modalImage.classList.add('active');
+                    imageContainer.classList.remove('loading');
+                };
+                
+                // Fallback in case onload doesn't fire
+                setTimeout(() => {
+                    modalImage.classList.remove('loading');
+                    modalImage.classList.add('active');
+                    imageContainer.classList.remove('loading');
+                }, 400);
+            }, 300);
+        }
+
+        // Product data with multiple images
+        const products = [
+            {
+                id: 'celestara',
+                images: [
+                    'Celestara 1.jpg',
+                    'Celestara 2.jpg',
+                    'Celestara 3.jpg',
+                    'Celestara 4.jpg'
+                ],
+                title: 'Celestara',
+                desc: 'A celestial masterpiece that embodies the ethereal beauty of the night sky. The Celestara features intricate beadwork that mimics the twinkling of stars, with a flowing silhouette that moves like moonlight on water. This gown is a testament to silent elegance and timeless grace.',
+                specs: [
+                    { label: 'Fabric', value: 'Premium silk chiffon with metallic thread accents' },
+                    { label: 'Beadwork', value: 'Hand-sewn crystal and pearl embellishments in celestial patterns' },
+                    { label: 'Silhouette', value: 'Flowing A-line with asymmetrical hemline' },
+                    { label: 'Neckline', value: 'V-neck with delicate beaded straps' },
+                    { label: 'Back', value: 'Open back with crisscross beaded detailing' },
+                    { label: 'Lining', value: 'Silk charmeuse lining for luxurious comfort' },
+                    { label: 'Fit', value: 'Semi-fitted bodice with flowing skirt' }
+                ]
+            },
+            {
+                id: 'seraphine-eclipse',
+                images: [
+                    'Seraphine Eclipse 1.jpg',
+                    'Seraphine Eclipse 2.jpg',
+                    'Seraphine Eclipse 3.jpg',
+                    'Seraphine Eclipse 4.jpg'
+                ],
+                title: 'Seraphine Eclipse',
+                desc: 'The Seraphine Eclipse captures the mysterious beauty of a solar eclipse in fabric form. Deep, rich tones blend seamlessly with golden accents, creating a garment that speaks of power and grace. The intricate pleating and draping techniques create a silhouette that is both modern and timeless.',
+                specs: [
+                    { label: 'Fabric', value: 'Luxury silk crepe with metallic gold thread details' },
+                    { label: 'Design', value: 'Eclipse-inspired pleating and draping throughout' },
+                    { label: 'Neckline', value: 'Asymmetric cowl neck with gold accent' },
+                    { label: 'Silhouette', value: 'Fitted bodice with dramatic draped skirt' },
+                    { label: 'Accents', value: 'Gold metallic thread embroidery in eclipse patterns' },
+                    { label: 'Lining', value: 'Silk charmeuse lining for smooth wear' },
+                    { label: 'Fit', value: 'Fitted through bodice with flowing skirt' }
+                ]
+            },
+            {
+                id: 'celestia-noire',
+                images: [
+                    'Celestia Noire 1.jpg',
+                    'Celestia Noire 2.jpg',
+                    'Celestia Noire 3.jpg',
+                    'Celestia Noire 4.jpg'
+                ],
+                title: 'Celestia Noire',
+                desc: 'The Celestia Noire Evening Gown is the epitome of silent sophistication. Crafted in the deepest black silk, it features subtle shimmer that catches the light like stars in a midnight sky. The structured bodice and flowing skirt create a perfect balance of strength and grace.',
+                specs: [
+                    { label: 'Fabric', value: 'Premium black silk satin with subtle shimmer finish' },
+                    { label: 'Design', value: 'Structured bodice with flowing floor-length skirt' },
+                    { label: 'Neckline', value: 'Sweetheart neckline with delicate beaded trim' },
+                    { label: 'Back', value: 'Low back with crisscross straps' },
+                    { label: 'Accents', value: 'Subtle beadwork and metallic thread details' },
+                    { label: 'Lining', value: 'Silk charmeuse lining for luxurious comfort' },
+                    { label: 'Fit', value: 'Fitted bodice with A-line skirt' }
+                ]
+            },
+            {
+                id: 'seraphine-eclipse-royal-collar',
+                images: [
+                    'Seraphine Eclipse - Royal Collar Edition 1.jpg',
+                    'Seraphine Eclipse - Royal Collar Edition 2.jpg',
+                    'Seraphine Eclipse - Royal Collar Edition 3.jpg',
+                    'Seraphine Eclipse - Royal Collar Edition 4.jpg'
+                ],
+                title: 'Seraphine Eclipse – Royal Collar Edition',
+                desc: 'The Seraphine Eclipse Royal Collar Edition elevates the classic design with a dramatic double-layered sculpted collar that commands attention. This luxurious variation features enhanced celestial embroidery with onyx beads and champagne crystals, creating a garment that embodies regal elegance and sophisticated allure.',
+                specs: [
+                    { label: 'Fabric', value: 'Luxury navy velvet with iridescent finish' },
+                    { label: 'Royal Collar', value: 'Double-layered sculpted collar for dramatic elegance' },
+                    { label: 'Silhouette', value: 'Mermaid fit with flared train, commanding presence' },
+                    { label: 'Embroidery', value: 'Celestial vine in gold thread with onyx beads and champagne crystals' },
+                    { label: 'Neckline', value: 'Off-the-shoulder with sculpted collar detail' },
+                    { label: 'Lining', value: 'Silk charmeuse lining for luxurious comfort' },
+                    { label: 'Fit', value: 'Fitted through bodice with dramatic train' }
+                ]
+            },
+            {
+                id: 'aurelia-noctis',
+                images: [
+                    'Aurelia Noctis 1.jpg',
+                    'Aurelia Noctis 2.jpg',
+                    'Aurelia Noctis 3.jpg',
+                    'Aurelia Noctis 4.jpg',
+                    'Aurelia Noctis 5.jpg',
+                    'Aurelia Noctis 6.jpg'
+                ],
+                title: 'Aurelia Noctis',
+                desc: '"When night wears gold." The Aurelia Noctis is the embodiment of classic grandeur and modern refinement, designed for the woman who commands a room with quiet confidence. Crafted from the finest champagne-hued satin, layered beneath sheer silk organza, it is hand-embroidered with 24k gold thread in intricate baroque-inspired patterns. Each motif is accented with Swarovski crystal clusters and micro-sequins, catching the light like fragments of twilight. A structured, corseted bodice sculpts the silhouette, flowing into a voluminous full skirt that sweeps effortlessly across the floor. The design\'s off-shoulder drape frames the collarbone elegantly, while the inner bronze lining offers subtle depth and warmth to every movement. Every element is intentional — from the perfectly balanced weight of the fabric to the soft gleam of its embroidery under candlelight. The Aurelia Noctis is more than a gown; it is an heirloom of artistry, meant for the grandest of evenings and the most timeless of portraits.',
+                specs: [
+                    { label: 'Fabric', value: 'Champagne satin, silk organza overlay' },
+                    { label: 'Embellishments', value: '24k gold-thread embroidery, Swarovski crystals, micro-sequins' },
+                    { label: 'Silhouette', value: 'Structured corset, full princess skirt with sweeping train' },
+                    { label: 'Color Palette', value: 'Champagne, gold, muted bronze' },
+                    { label: 'Neckline', value: 'Off-shoulder drape framing the collarbone' },
+                    { label: 'Lining', value: 'Inner bronze lining for depth and warmth' },
+                    { label: 'Fit', value: 'Structured corseted bodice with voluminous skirt' }
+                ]
+            },
+            {
+                id: 'aurora-eclat',
+                images: [
+                    'Aurora Eclat 1.jpg',
+                    'Aurora Eclat 2.jpg',
+                    'Aurora Eclat 3.jpg',
+                    'Aurora Eclat 4.jpg',
+                    'Aurora Eclat 5.jpg',
+                    'Aurora Eclat 6.jpg'
+                ],
+                title: 'Aurora Éclat',
+                desc: 'The Aurora Éclat is a couture masterpiece blending architectural precision with fluid elegance. Crafted in a rare harmony of dusty rose and muted blue, the dress features sculptural double-panel shoulders reimagined with subtle curvature and sheer insets for depth. The bodice flows seamlessly into a cascading A-line skirt, enriched with delicate textural overlays that catch the light in motion.',
+                specs: [
+                    { label: 'Material', value: 'Silk charmeuse with organza overlays, fine metallic-thread embroidery along edges' },
+                    { label: 'Shoulder Design', value: 'Sculptural dual-panel construction with sheer inserts' },
+                    { label: 'Silhouette', value: 'Fitted bodice with flowing A-line skirt and optional detachable side drape' },
+                    { label: 'Length', value: 'Full floor-length with slight train' },
+                    { label: 'Colour Palette', value: 'Dusty rose & muted blue gradient blend' }
+                ]
+            }
+        ];
+
+        // Modal logic
+        const modal = document.getElementById('productModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const closeModal = document.getElementById('closeModal');
+        
+        let currentProduct = null;
+        
+        function showImage(index) {
+            changeImage(index);
+        }
+        
+                         function showProduct(index) {
+            if (index < 0 || index >= products.length) {
+                console.error('Invalid product index:', index);
+                return;
+            }
+            
+            const product = products[index];
+            currentProduct = product;
+            currentProductImages = product.images;
+            currentImageIndex = 0;
+            currentProductId = product.id; // Store the product ID
+            
+            // Preload all images for smooth transitions
+            product.images.forEach(imgSrc => {
+                const img = new Image();
+                img.onerror = () => console.warn('Failed to load image:', imgSrc);
+                img.src = imgSrc;
+            });
+            
+            document.getElementById('modalMainImage').src = product.images[0];
+            document.getElementById('imageCounter').textContent = `1 / ${product.images.length}`;
+            
+            // Set initial button states
+            document.getElementById('prevImage').disabled = true;
+            document.getElementById('nextImage').disabled = product.images.length <= 1;
+
+            document.getElementById('modalTitle').textContent = product.title;
+            document.getElementById('modalDesc').textContent = product.desc;
+            document.getElementById('modalSpecs').innerHTML = '';
+            product.specs.forEach(spec => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="spec-label">${spec.label}:</span> ${spec.value}`;
+                            document.getElementById('modalSpecs').appendChild(li);
+        });
+
+        showImage(0);
+        
+        // Show modal with animation
+        modal.style.display = 'flex';
+        // Trigger animation after a small delay to ensure display is set
+        setTimeout(() => {
+            modal.classList.add('show');
+        }, 10);
+        }
+
+         
+         
+         // Product card click handlers and hover video functionality
+         document.querySelectorAll('.product-card').forEach((card, index) => {
+             const video = card.querySelector('.product-video');
+             
+             // Click handler
+             card.addEventListener('click', () => {
+                 showProduct(index);
+             });
+             
+             // Hover handlers for video playback
+             card.addEventListener('mouseenter', () => {
+                 if (video && video.readyState >= 2) { // Check if video is loaded
+                     video.currentTime = 0; // Reset to beginning
+                     video.play().catch(e => console.log('Video play failed:', e));
+                 }
+             });
+             
+             card.addEventListener('mouseleave', () => {
+                 if (video) {
+                     video.pause();
+                     video.currentTime = 0; // Reset to beginning
+                 }
+             });
+             
+             // Preload video metadata for better performance
+             if (video) {
+                 video.load();
+             }
+         });
+         
+         // Navigation arrow event listeners
+         document.getElementById('prevImage').addEventListener('click', () => {
+             if (currentImageIndex > 0) {
+                 changeImage(currentImageIndex - 1);
+             }
+         });
+         
+         document.getElementById('nextImage').addEventListener('click', () => {
+             if (currentImageIndex < currentProductImages.length - 1) {
+                 changeImage(currentImageIndex + 1);
+             }
+         });
+         
+                 // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (modal.style.display === 'flex') {
+                if (e.key === 'ArrowLeft' && currentImageIndex > 0) {
+                    changeImage(currentImageIndex - 1);
+                } else if (e.key === 'ArrowRight' && currentImageIndex < currentProductImages.length - 1) {
+                    changeImage(currentImageIndex + 1);
+                } else if (e.key === 'Escape') {
+                    closeModalWithAnimation();
+                }
+            }
+        });
+        
+                         function closeModalWithAnimation() {
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 400); // Match the transition duration
+        }
+        
+        closeModal.onclick = function() {
+            closeModalWithAnimation();
+        };
+        
+        // Size Chart Modal Functions
+        const sizeChartModal = document.getElementById('sizeChartModal');
+        const closeSizeChart = document.getElementById('closeSizeChart');
+        
+        function openSizeChart() {
+            sizeChartModal.style.display = 'flex';
+            setTimeout(() => {
+                sizeChartModal.classList.add('show');
+            }, 10);
+        }
+        
+        function closeSizeChartWithAnimation() {
+            sizeChartModal.classList.remove('show');
+            setTimeout(() => {
+                sizeChartModal.style.display = 'none';
+            }, 400);
+        }
+        
+        closeSizeChart.onclick = function() {
+            closeSizeChartWithAnimation();
+        };
+        
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                closeModalWithAnimation();
+            }
+            if (event.target === sizeChartModal) {
+                closeSizeChartWithAnimation();
+            }
+            if (event.target === enquiryModal) {
+                closeEnquiryModalWithAnimation();
+            }
+        };
+        
+        // Enquiry Modal Functions
+        const enquiryModal = document.getElementById('enquiryModal');
+        const closeEnquiry = document.getElementById('closeEnquiry');
+        
+        function openEnquiryModal() {
+            enquiryModal.style.display = 'flex';
+            setTimeout(() => {
+                enquiryModal.classList.add('show');
+            }, 10);
+        }
+        
+        function closeEnquiryModalWithAnimation() {
+            enquiryModal.classList.remove('show');
+            setTimeout(() => {
+                enquiryModal.style.display = 'none';
+            }, 400);
+        }
+        
+        closeEnquiry.onclick = function() {
+            closeEnquiryModalWithAnimation();
+        };
+        
+
+        
+
+    </script>
+</body>
+</html> 
